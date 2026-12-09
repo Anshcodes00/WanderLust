@@ -1,0 +1,50 @@
+<% layout("layouts/boilerplate") %>
+<body>
+    <div class="row">
+        <div class="col-8 offset-2">
+<h2>edit Listing</h2>
+    <form method="POST" action="/listings/<%=listing._id%>?_method=PUT"  data-bs-validate novalidate>
+        <div class="mb-3">
+            <label for="title" class="form-label">Enter Title</label>
+             <input name="listing[title]" value="<%= listing.title %>" required class="form-control">
+        </div>
+     
+<div class="mb-3">
+    <textarea name="listing[description]" class="form-control" required ><%= listing.description %></textarea>
+      <div class="valid-feedback">Looks good!</div>
+    <div class="invalid-feedback">Please enter a description about listing.</div>
+     <label for="description" class="form-label">Enter Description</label>
+</div>
+
+<div class="mb-3">
+    <input name="listing[image][url]" value="<%= listing.image.url %>" class="form-control">
+     <label for="image" class="form-label">Enter Image</label>
+</div>
+
+<div class="mb-3">
+    <input name="listing[location]" value="<%= listing.location %>" required class="form-control">
+     <div class="valid-feedback">Looks good!</div>
+    <div class="invalid-feedback">Please enter a location.</div>
+     <label for="location" class="form-label">Enter Location</label>
+</div>
+
+<div class="mb-3">
+    <input name="listing[price]" value="<%= listing.price %>" type="number" required class="form-control">
+     <div class="valid-feedback">Looks good!</div>
+    <div class="invalid-feedback">Please enter a price.</div>
+     <label for="Price" class="form-label">Enter Price</label>
+</div>
+<div class="mb-3">
+<input name="listing[country]" value="<%= listing.country %>" required class="form-control">
+ <div class="valid-feedback">Looks good!</div>
+    <div class="invalid-feedback">Please enter a country.</div>
+ <label for="Country" class="form-label">Enter Country</label>
+</div>
+
+
+<button class="btn btn-dark">Edit your listing</button>
+    </form>
+        </div>
+    </div>
+    
+</body>
